@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-50: #f0fdf4;
+  --color-forest-100: #dcfce7;
+  --color-forest-200: #bbf7d0;
+  --color-forest-300: #86efac;
+  --color-forest-400: #4ade80;
+  --color-forest-500: #22c55e;
+  --color-forest-600: #16a34a;
+  --color-forest-700: #15803d;
+  --color-forest-800: #166534;
+  --color-forest-900: #14532d;
+  --color-forest-950: #022c22;
+
+  --color-earth-50: #fafaf9;
+  --color-earth-100: #f5f5f4;
+  --color-earth-200: #e7e5e4;
+  --color-earth-500: #78350f;
+  --color-earth-900: #451a03;
+  --color-earth-950: #1c0a00;
+
+  --color-emerald-100: var(--emerald-100-adaptive);
+  --color-emerald-200: var(--emerald-200-adaptive);
+  --color-emerald-300: var(--emerald-300-adaptive);
+  --color-emerald-400: var(--emerald-400-adaptive);
+  --color-emerald-500: var(--emerald-500-adaptive);
+  --color-emerald-950: var(--emerald-950-adaptive);
+  --color-yellow-400: var(--yellow-400-adaptive);
+
+  --font-outfit: "Outfit", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+:root {
+  --background: #040812; /* Midnight Slate Black */
+  --foreground: #f1f5f9; /* Slate Light */
+  --title-from: #ffffff;
+  --title-to: #34d399;
+  --glass-bg: rgba(10, 17, 34, 0.55);
+  --glass-border: rgba(20, 184, 166, 0.12); /* Teal border */
+  --glow-color: rgba(20, 184, 166, 0.22); /* Teal glow */
+  --card-bg: rgba(7, 12, 26, 0.65);
+
+  /* Emerald dark mappings */
+  --emerald-100-adaptive: #d1fae5;
+  --emerald-200-adaptive: #a7f3d0;
+  --emerald-300-adaptive: #6ee7b7;
+  --emerald-400-adaptive: #34d399;
+  --emerald-500-adaptive: #10b981;
+  --emerald-950-adaptive: #022c22;
+  --yellow-400-adaptive: #facc15;
+}
+
+.light-theme {
+  --background: #f8fafc; /* Slate Light Background */
+  --foreground: #0f172a; /* Slate Dark Text */
+  --title-from: #0f172a;
+  --title-to: #0d9488;
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(20, 184, 166, 0.25);
+  --glow-color: rgba(20, 184, 166, 0.1);
+  --card-bg: rgba(255, 255, 255, 0.9);
+
+  /* Emerald light mappings (darken values for contrast) */
+  --emerald-100-adaptive: #022c22; /* High contrast text */
+  --emerald-200-adaptive: #064e3b;
+  --emerald-300-adaptive: #0f766e;
+  --emerald-400-adaptive: #0d9488;
+  --emerald-500-adaptive: #0f766e;
+  --emerald-950-adaptive: #e2e8f0; /* Light gray card fill */
+  --yellow-400-adaptive: #b45309; /* Deep orange-gold text */
+}
+
+body {
+  background-color: var(--background);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(20, 184, 166, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Drifting background bioluminescent blobs */
+.glow-orb {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.14) 0%, rgba(13, 148, 136, 0.04) 50%, rgba(0,0,0,0) 70%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: -1;
+  animation: floatOrb 25s ease-in-out infinite;
+}
+
+@keyframes floatOrb {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(50px, -80px) scale(1.1);
+  }
+  66% {
+    transform: translate(-30px, 40px) scale(0.95);
+  }
+}
+
+/* Premium Glassmorphic Cards */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.glass-panel-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(20, 184, 166, 0.25);
+  box-shadow: 0 20px 50px -15px var(--glow-color);
+}
+
+/* Floating Glass Pill Navbar */
+.nav-pill {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 9999px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(5, 8, 17, 0.95);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 184, 166, 0.2);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 184, 166, 0.5);
+}
+
+/* Cursor glow */
+.cursor-glow {
+  pointer-events: none;
+  background: radial-gradient(350px circle at var(--x, 0px) var(--y, 0px), rgba(20, 184, 166, 0.08), transparent 85%);
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+/* Shimmer animations */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(20, 184, 166, 0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* Tree Sway */
+@keyframes sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+.animate-sway {
+  animation: sway 10s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.gradient-border-green {
+  position: relative;
+}
+.gradient-border-green::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.35), transparent, rgba(16, 185, 129, 0.15));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}

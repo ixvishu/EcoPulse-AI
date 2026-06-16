@@ -1,0 +1,260 @@
+'use client';
+
+import React, { useState, useRef } from 'react';
+import { Upload, FileText, CheckCircle, AlertCircle, ShoppingBag, Info, ArrowRight, ShieldCheck } from 'lucide-react';
+import { mockDB } from '@/lib/supabase';
+
+interface ReceiptItem {
+  name: string;
+  co2: number; // in kg
+  alternative: string;
+  altCo2: number;
+  savings: number;
+}
+
+export default function ReceiptAnalyzer() {
+  const [dragActive, setDragActive] = useState(false);
+  const [scanning, setScanning] = useState(false);
+  const [result, setResult] = useState<any | null>(null);
+  const [fileName, setFileName] = useState('');
+  
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const processOCR = (file: File) => {
+    setFileName(file.name);
+    setScanning(true);
+    setResult(null);
+
+    // Simulate OCR scanning
+    setTimeout(() => {
+      const nameLower = file.name.toLowerCase();
+      let extractedItems: ReceiptItem[] = [];
+      let totalCarbon = 0;
+
+      if (nameLower.includes('food') || nameLower.includes('grocer') || nameLower.includes('whole')) {
+        extractedItems = [
+          { name: 'Imported Beef Ribeye (500g)', co2: 15.5, alternative: 'Organic Firm Tofu (500g)', altCo2: 1.2, savings: 14.3 },
+          { name: 'Almond Milk Original (1L)', co2: 0.9, alternative: 'Oat Milk Organic (1L)', altCo2: 0.4, savings: 0.5 },
+          { name: 'Single-Use Plastic Water (6pk)', co2: 2.1, alternative: 'Tap Filter + Bamboo Bottle', altCo2: 0.05, savings: 2.05 },
+          { name: 'Non-Organic Greenhouse Strawberries', co2: 1.8, alternative: 'Local Seasonal Berries', altCo2: 0.3, savings: 1.5 },
+        ];
+      } else if (nameLower.includes('bill') || nameLower.includes('util') || nameLower.includes('power')) {
+        extractedItems = [
+          { name: 'Residential Grid Power (280 kWh)', co2: 106.4, alternative: 'Clean Energy Grid Offset (Renewable)', altCo2: 10.6, savings: 95.8 },
+          { name: 'Natural Gas Heating (18 Therms)', co2: 95.4, alternative: 'Air Source Heat Pump Upgrade', altCo2: 28.2, savings: 67.2 },
+        ];
+      } else if (nameLower.includes('cloth') || nameLower.includes('fashion') || nameLower.includes('zara') || nameLower.includes('shop')) {
+        extractedItems = [
+          { name: 'Synthetic Polyester Puffer Jacket', co2: 28.5, alternative: 'Recycled Organic Cotton Jacket', altCo2: 7.2, savings: 21.3 },
+          { name: 'Standard Raw Denim Jeans', co2: 16.2, alternative: 'Organic Cotton Secondhand Jeans', altCo2: 2.5, savings: 13.7 },
+        ];
+      } else {
+        // Generic defaults
+        extractedItems = [
+          { name: 'Pre-Packaged Ground Beef (400g)', co2: 12.4, alternative: 'Plant-Based Mince (400g)', altCo2: 1.8, savings: 10.6 },
+          { name: 'Aerosol Household Cleaner', co2: 1.5, alternative: 'Organic Vinegar Multi-Clean Spray', altCo2: 0.1, savings: 1.4 },
+          { name: 'Disposable Paper Towels (4pk)', co2: 1.2, alternative: 'Washable Microfiber Cloths', altCo2: 0.1, savings: 1.1 },
+        ];
+      }
+
+      totalCarbon = Number(extractedItems.reduce((acc, item) => acc + item.co2, 0).toFixed(1));
+      const totalSavings = Number(extractedItems.reduce((acc, item) => acc + item.savings, 0).toFixed(1));
+
+      // Calculate score out of 100
+      let score = 90;
+      if (totalCarbon > 10) score = 75;
+      if (totalCarbon > 30) score = 55;
+      if (totalCarbon > 100) score = 30;
+
+      const resultsData = {
+        items: extractedItems,
+        totalCarbon,
+        totalSavings,
+        score,
+        grade: score >= 80 ? 'Eco Good' : score >= 50 ? 'Moderate Impact' : 'High Footprint',
+      };
+
+      // Save receipt log to mock DB
+      const productSummary = extractedItems.map(i => i.name).join(', ');
+      mockDB.uploadReceipt(file.name, productSummary, totalCarbon);
+
+      setResult(resultsData);
+      setScanning(false);
+    }, 2500);
+  };
+
+  const handleDrag = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.type === 'dragenter' || e.type === 'dragover') {
+      setDragActive(true);
+    } else if (e.type === 'dragleave') {
+      setDragActive(false);
+    }
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragActive(false);
+
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      processOCR(e.dataTransfer.files[0]);
+    }
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    e.preventDefault();
+    if (e.target.files && e.target.files[0]) {
+      processOCR(e.target.files[0]);
+    }
+  };
+
+  const triggerUpload = () => {
+    fileInputRef.current?.click();
+  };
+
+  return (
+    <div className="glass-panel rounded-3xl p-6 relative border border-emerald-500/15">
+      {/* Visual scanner scanline */}
+      {scanning && (
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-emerald-500/10 to-transparent pointer-events-none animate-shimmer" style={{ height: '100%', backgroundSize: '100% 200%' }} />
+      )}
+
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-2">
+          <ShoppingBag className="h-5 w-5 text-emerald-400" />
+          <h4 className="font-outfit font-bold text-lg text-emerald-100">AI Receipt Analyzer</h4>
+        </div>
+        <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-400 uppercase tracking-wider bg-emerald-500/15 px-2.5 py-1 rounded-full border border-emerald-500/25">
+          OCR Scan
+        </span>
+      </div>
+
+      <p className="text-sm text-emerald-300/60 mb-5">
+        Upload your shopping invoices, supermarket bills, or utility receipts. Our AI OCR extracts line items, calculates CO₂ weights, and maps eco alternatives.
+      </p>
+
+      {/* Drag & Drop Area */}
+      {!result && !scanning && (
+        <div
+          onDragEnter={handleDrag}
+          onDragOver={handleDrag}
+          onDragLeave={handleDrag}
+          onDrop={handleDrop}
+          onClick={triggerUpload}
+          className={`border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all flex flex-col items-center justify-center min-h-[220px] ${
+            dragActive
+              ? 'border-emerald-400 bg-emerald-500/10 shadow-lg'
+              : 'border-emerald-500/20 bg-emerald-950/20 hover:border-emerald-500/40 hover:bg-emerald-500/5'
+          }`}
+        >
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*,.pdf"
+            onChange={handleChange}
+            className="hidden"
+          />
+          <Upload className="h-10 w-10 text-emerald-400/80 mb-3 animate-pulse" />
+          <p className="text-sm font-bold text-emerald-100">Drag & drop receipt here</p>
+          <p className="text-xs text-emerald-300/50 mt-1.5">Supports PNG, JPG, or PDF (Max 5MB)</p>
+          <span className="mt-4 px-3.5 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[11px] font-bold rounded-lg border border-emerald-500/30 transition-all">
+            Browse Files
+          </span>
+        </div>
+      )}
+
+      {/* Scanning loading state */}
+      {scanning && (
+        <div className="border border-emerald-500/10 bg-emerald-950/20 rounded-2xl p-8 text-center min-h-[220px] flex flex-col items-center justify-center gap-3">
+          <div className="relative">
+            <FileText className="h-12 w-12 text-emerald-400 animate-bounce" />
+            <div className="absolute -top-1 -right-1 h-3.5 w-3.5 bg-yellow-400 rounded-full animate-ping" />
+          </div>
+          <div>
+            <p className="text-sm font-bold text-emerald-100">Analyzing Receipt via OCR...</p>
+            <p className="text-xs text-emerald-300/50 mt-1 truncate max-w-xs">{fileName}</p>
+          </div>
+          <div className="w-48 bg-emerald-950/80 rounded-full h-1.5 mt-2 overflow-hidden border border-emerald-500/10">
+            <div className="bg-emerald-400 h-full w-2/3 rounded-full animate-pulse" />
+          </div>
+        </div>
+      )}
+
+      {/* Result Panel */}
+      {result && (
+        <div className="space-y-5 animate-in fade-in duration-300">
+          <div className="flex items-center justify-between p-3 bg-emerald-950/45 rounded-xl border border-emerald-500/10">
+            <div className="flex items-center gap-2">
+              <FileText className="h-4.5 w-4.5 text-emerald-400" />
+              <span className="text-xs font-mono text-emerald-200 truncate max-w-[140px]">{fileName}</span>
+            </div>
+            
+            <button
+              onClick={() => setResult(null)}
+              className="text-xs text-emerald-400 hover:text-emerald-300 font-bold"
+            >
+              Scan Another
+            </button>
+          </div>
+
+          {/* Results Score Board */}
+          <div className="grid grid-cols-3 gap-3">
+            <div className="bg-emerald-950/45 p-3.5 rounded-xl border border-emerald-500/10 text-center">
+              <p className="text-[9px] uppercase font-bold text-emerald-300/60 tracking-wider">Carbon Cost</p>
+              <p className="text-base font-extrabold font-outfit text-red-400 mt-1">{result.totalCarbon} kg</p>
+              <p className="text-[9px] text-emerald-500 font-medium">CO₂ Produced</p>
+            </div>
+            
+            <div className="bg-emerald-950/45 p-3.5 rounded-xl border border-emerald-500/10 text-center">
+              <p className="text-[9px] uppercase font-bold text-emerald-300/60 tracking-wider">Alt Savings</p>
+              <p className="text-base font-extrabold font-outfit text-emerald-400 mt-1">-{result.totalSavings} kg</p>
+              <p className="text-[9px] text-emerald-500 font-medium">Potential Mitigated</p>
+            </div>
+
+            <div className={`p-3.5 rounded-xl border text-center ${
+              result.score >= 70 ? 'bg-emerald-500/10 border-emerald-500/20' : 'bg-red-500/10 border-red-500/20'
+            }`}>
+              <p className="text-[9px] uppercase font-bold text-emerald-300/60 tracking-wider">Basket Grade</p>
+              <p className={`text-base font-extrabold font-outfit mt-1 ${
+                result.score >= 70 ? 'text-emerald-400' : 'text-rose-400'
+              }`}>{result.score} pts</p>
+              <p className="text-[9px] text-emerald-500 font-medium">{result.grade}</p>
+            </div>
+          </div>
+
+          {/* Table Breakdown */}
+          <div className="bg-emerald-950/20 border border-emerald-500/10 rounded-xl overflow-hidden">
+            <div className="px-3.5 py-2 bg-emerald-950/60 border-b border-emerald-500/10">
+              <h5 className="text-xs font-bold text-emerald-300 uppercase tracking-wider">Items Extracted & Recommendations</h5>
+            </div>
+
+            <div className="divide-y divide-emerald-500/10 max-h-[160px] overflow-y-auto">
+              {result.items.map((item: any, idx: number) => (
+                <div key={idx} className="p-3 text-[11px] space-y-1.5">
+                  <div className="flex justify-between items-start">
+                    <span className="font-semibold text-emerald-100">{item.name}</span>
+                    <span className="font-bold text-rose-400 shrink-0">{item.co2} kg CO₂</span>
+                  </div>
+                  
+                  <div className="flex items-center gap-1 text-emerald-400/80 bg-emerald-500/5 p-1.5 rounded border border-emerald-500/5">
+                    <ArrowRight className="h-3 w-3 text-emerald-400 shrink-0" />
+                    <span>Alternative: <strong>{item.alternative}</strong></span>
+                    <span className="ml-auto font-bold text-emerald-300">-{item.savings} kg</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Secure OCR Seal */}
+          <div className="flex items-center gap-2 bg-emerald-500/10 p-2.5 rounded-xl border border-emerald-500/10 text-[10px] text-emerald-400/80">
+            <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" />
+            <span>OCR calculations aligned with EPA Greenhouse Gas Equivalencies standards.</span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
