@@ -15,6 +15,7 @@ import Community from '@/components/Community';
 import Marketplace from '@/components/Marketplace';
 import Dashboard from '@/components/Dashboard';
 import AdminPanel from '@/components/AdminPanel';
+import Offsets from '@/components/Offsets';
 import { mockDB } from '@/lib/supabase';
 
 export default function EcoPulseApp() {
@@ -470,6 +471,27 @@ export default function EcoPulseApp() {
               onDataAdded={handleDataAdded}
               user={user}
               updateUserPoints={handleUpdateUserPoints}
+            />
+          </div>
+        )}
+
+        {/* Offsets Tab */}
+        {activeSection === 'offsets' && (
+          <div className="space-y-6">
+            <div className="mb-2">
+              <h2 className="font-outfit font-bold text-2xl text-foreground">Carbon Offset Registry</h2>
+              <p className="text-xs text-foreground/60 mt-0.5">Retire carbon footprint liabilities and earn authenticated certificates.</p>
+            </div>
+
+            <Offsets
+              user={user}
+              onOffsetComplete={() => {
+                const saved = localStorage.getItem('ecopulse_current_user');
+                if (saved) {
+                  setUser(JSON.parse(saved));
+                }
+              }}
+              carbonRecords={carbonRecords}
             />
           </div>
         )}

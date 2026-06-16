@@ -32,6 +32,7 @@ export default function Navbar({
     { id: 'home', label: 'Home' },
     { id: 'dashboard', label: 'Dashboard' },
     { id: 'calculator', label: 'Calculator' },
+    { id: 'offsets', label: 'Offsets' },
     { id: 'aicoach', label: 'AI Coach' },
     { id: 'challenges', label: 'Challenges' },
     { id: 'community', label: 'Community' },

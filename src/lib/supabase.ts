@@ -281,6 +281,62 @@ class MockDB {
       { id: 'lead-4', user_id: 'user-4', username: 'Elena Frost', score: 380, rank: 4, avatar_url: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=200' },
     ]);
   }
+
+  // --- Carbon Certificates ---
+  getCertificates() {
+    return this.getStorage('certificates', [
+      {
+        id: 'CERT-EP-839210',
+        user_id: 'mock-user-123',
+        recipient_name: 'Eco Champion',
+        project_name: 'Amazon Rainforest Conservation',
+        project_category: 'Forestry & Ecosystems',
+        amount_kg: 50,
+        credits_spent: 250,
+        certificate_hash: 'EP-4C8D9E2F1A7B',
+        created_at: new Date(Date.now() - 432000000).toISOString()
+      }
+    ]);
+  }
+
+  retireCarbon(projectName: string, category: string, amountKg: number, creditsCost: number) {
+    const list = this.getCertificates();
+    const user = this.getUser();
+    
+    // Debit user points
+    user.points = Math.max(0, user.points - creditsCost);
+    this.updateUser(user);
+
+    const certificateHash = 'EP-' + Array.from({length: 6}, () => Math.floor(Math.random()*16).toString(16).toUpperCase()).join('');
+    const id = 'CERT-EP-' + Math.floor(100000 + Math.random() * 900000);
+
+    const newCert = {
+      id,
+      user_id: user.id,
+      recipient_name: user.full_name,
+      project_name: projectName,
+      project_category: category,
+      amount_kg: amountKg,
+      credits_spent: creditsCost,
+      certificate_hash: certificateHash,
+      created_at: new Date().toISOString()
+    };
+
+    list.unshift(newCert);
+    this.setStorage('certificates', list);
+
+    // Add notification
+    this.addNotification(
+      'Carbon Certificate Issued!',
+      `You retired ${amountKg} kg CO₂ via the "${projectName}" project. Certificate ${id} is now registered.`,
+      'achievement'
+    );
+
+    // Post to community feed automatically to show user engagement
+    this.addPost(`Just offset ${amountKg} kg of my carbon footprint by funding the "${projectName}" project! Proud to receive my official EcoPulse Certificate. 🌳💚 Certificate ID: ${id}`);
+
+    return newCert;
+  }
 }
 
 export const mockDB = new MockDB();

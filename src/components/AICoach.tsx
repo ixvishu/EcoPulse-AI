@@ -104,6 +104,48 @@ export default function AICoach() {
   const getAIResponse = (userText: string): string => {
     const text = userText.toLowerCase();
 
+    // Contextual queries about footprint/carbon
+    if (text.includes('my carbon') || text.includes('my footprint') || text.includes('my balance') || text.includes('net zero') || text.includes('how is my carbon')) {
+      const records = mockDB.getCarbonData();
+      const certificates = mockDB.getCertificates();
+      const user = mockDB.getUser();
+
+      const totalCarbon = records.reduce((acc: number, r: any) => acc + r.footprint_score, 0);
+      const totalRetired = certificates.reduce((acc: number, c: any) => acc + c.amount_kg, 0);
+      const netBalance = Math.max(0, totalCarbon - totalRetired);
+
+      return `Based on your live profile logs:\n\n• **Gross Footprint:** ${totalCarbon.toLocaleString()} kg CO₂ (accumulated historical emissions).\n• **Carbon Retired:** ${totalRetired.toLocaleString()} kg CO₂ via certified projects.\n• **Net Balance:** ${netBalance.toLocaleString()} kg CO₂.\n• **Eco Credits:** You currently hold ${user.points} redeemable Eco Credits.\n\n${netBalance === 0 ? "You have achieved a **Net Zero Carbon Balance**! Outstanding leadership. 🏆" : "You are well on your way! You can retire more carbon in the **Offsets** tab to bring your Net Balance closer to zero."}`;
+    }
+
+    // Contextual queries about certificates
+    if (text.includes('certificate') || text.includes('my offset') || text.includes('retired')) {
+      const certificates = mockDB.getCertificates();
+      if (certificates.length === 0) {
+        return "You do not have any registered Carbon Retirement Certificates yet. Head to the **Offsets** tab and retire carbon using your Eco Credits to earn your first certified certificate!";
+      }
+
+      const listStr = certificates.map((c: any, index: number) => 
+        `${index + 1}. **${c.id}**: Retired **${c.amount_kg} kg** of CO₂ via *${c.project_name}* on ${new Date(c.created_at).toLocaleDateString()} (Hash: ${c.certificate_hash})`
+      ).join('\n');
+
+      return `Here is your official Carbon Registry Ledger:\n\n${listStr}\n\nAll certificates are stored securely in your local registry and are ready for validation.`;
+    }
+
+    // Contextual queries about goals
+    if (text.includes('goal') || text.includes('my target') || text.includes('targets')) {
+      const goals = mockDB.getGoals();
+      if (goals.length === 0) {
+        return "You don't have any active carbon reduction goals set. You can set a goal right from the **Dashboard** panel to stay motivated!";
+      }
+
+      const listStr = goals.map((g: any, index: number) => {
+        const percent = Math.min(100, Math.round(((g.current_co2 - g.target_co2) / g.current_co2) * 100));
+        return `${index + 1}. **${g.title}**\n   Target: ${g.target_co2} kg CO₂ | Mitigated: ${percent > 0 ? percent : 0}%\n   Deadline: ${g.deadline}`;
+      }).join('\n\n');
+
+      return `Here are your active environmental targets:\n\n${listStr}\n\nNeed advice on how to hit these deadlines? Let me know which category (transport, energy, or diet) you'd like to work on!`;
+    }
+
     if (text.includes('reduce') || text.includes('lower') || text.includes('how to start')) {
       if (text.includes('transport') || text.includes('car') || text.includes('flight')) {
         return "Here are the top transportation mitigation tips:\n\n• Commuting: Walk/cycle for trips under 5km. Saves up to 200g of CO₂ per kilometer.\n• Public Transit: Opt for trains or buses. It reduces passenger carbon weight by 80%.\n• Flights: Avoid short-haul internal flights; choose high-speed trains where available.";
