@@ -167,10 +167,12 @@ export default function Offsets({ user, onOffsetComplete, carbonRecords }: Offse
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {projects.map((proj) => (
-                <div
+                <button
                   key={proj.id}
+                  type="button"
                   onClick={() => setSelectedProject(proj)}
-                  className={`cursor-pointer rounded-2xl overflow-hidden border transition-all flex flex-col justify-between ${
+                  aria-label={`Select offset project: ${proj.name}`}
+                  className={`text-left w-full rounded-2xl overflow-hidden border transition-all flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500/50 ${
                     selectedProject?.id === proj.id
                       ? 'bg-emerald-500/10 border-emerald-400 shadow-lg shadow-emerald-500/5 scale-[1.01]'
                       : 'bg-emerald-950/20 border-emerald-500/10 hover:border-emerald-500/25 hover:bg-emerald-500/5'
@@ -194,7 +196,7 @@ export default function Offsets({ user, onOffsetComplete, carbonRecords }: Offse
                       <span className="text-yellow-400 font-mono">{proj.credit_rate} Credits / 1kg</span>
                     </div>
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           </div>
@@ -230,6 +232,7 @@ export default function Offsets({ user, onOffsetComplete, carbonRecords }: Offse
                     max="1000"
                     step="10"
                     value={offsetAmount}
+                    aria-label="Carbon offset amount in kilograms"
                     onChange={(e) => setOffsetAmount(Number(e.target.value))}
                     className="w-full h-1.5 bg-emerald-950/50 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                   />
@@ -347,6 +350,7 @@ export default function Offsets({ user, onOffsetComplete, carbonRecords }: Offse
             {/* Close Button */}
             <button
               onClick={() => setActiveCertificate(null)}
+              aria-label="Close certificate modal"
               className="absolute top-4 right-4 p-1.5 text-foreground/40 hover:text-foreground hover:bg-emerald-500/10 rounded-full transition-all print:hidden"
             >
               <X className="h-5 w-5" />

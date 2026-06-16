@@ -98,13 +98,19 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModal
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-emerald-950/80 backdrop-blur-md">
-      <div className="relative w-full max-w-md glass-panel p-8 rounded-3xl shadow-2xl border border-emerald-500/25 overflow-hidden animate-in fade-in zoom-in duration-300">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-modal-title"
+        className="relative w-full max-w-md glass-panel p-8 rounded-3xl shadow-2xl border border-emerald-500/25 overflow-hidden animate-in fade-in zoom-in duration-300"
+      >
         
         {/* Glow Element */}
         <div className="absolute -top-12 -right-12 w-36 h-36 bg-emerald-500/20 rounded-full blur-2xl" />
 
         <button
           onClick={onClose}
+          aria-label="Close modal"
           className="absolute top-4 right-4 p-2 text-emerald-400/60 hover:text-emerald-300 hover:bg-emerald-500/10 rounded-full transition-all"
         >
           <X className="h-5 w-5" />
@@ -112,7 +118,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModal
 
         {/* Heading */}
         <div className="text-center mb-6">
-          <h3 className="font-outfit font-bold text-2xl text-emerald-100">
+          <h3 id="auth-modal-title" className="font-outfit font-bold text-2xl text-emerald-100">
             {mode === 'login' && 'Welcome Back'}
             {mode === 'register' && 'Join the Eco Movement'}
             {mode === 'forgot' && 'Reset Password'}
@@ -141,10 +147,11 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModal
         <form onSubmit={handleSubmit} className="space-y-4">
           {mode === 'register' && (
             <div>
-              <label className="block text-xs font-semibold text-emerald-300 uppercase tracking-wider mb-1.5">Full Name</label>
+              <label htmlFor="auth-full-name" className="block text-xs font-semibold text-emerald-300 uppercase tracking-wider mb-1.5">Full Name</label>
               <div className="relative">
                 <User className="absolute left-3 top-3 h-5 w-5 text-emerald-400/50" />
                 <input
+                  id="auth-full-name"
                   type="text"
                   placeholder="Enter your name"
                   value={name}
@@ -157,10 +164,11 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModal
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-emerald-300 uppercase tracking-wider mb-1.5">Email Address</label>
+            <label htmlFor="auth-email-address" className="block text-xs font-semibold text-emerald-300 uppercase tracking-wider mb-1.5">Email Address</label>
             <div className="relative">
               <Mail className="absolute left-3 top-3 h-5 w-5 text-emerald-400/50" />
               <input
+                id="auth-email-address"
                 type="email"
                 placeholder="you@example.com"
                 value={email}
@@ -173,10 +181,11 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModal
 
           {mode !== 'forgot' && (
             <div>
-              <label className="block text-xs font-semibold text-emerald-300 uppercase tracking-wider mb-1.5">Password</label>
+              <label htmlFor="auth-password" className="block text-xs font-semibold text-emerald-300 uppercase tracking-wider mb-1.5">Password</label>
               <div className="relative">
                 <Lock className="absolute left-3 top-3 h-5 w-5 text-emerald-400/50" />
                 <input
+                  id="auth-password"
                   type="password"
                   placeholder="••••••••"
                   value={password}

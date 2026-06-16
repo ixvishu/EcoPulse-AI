@@ -237,6 +237,7 @@ export default function CarbonSimulator() {
                   max="15"
                   step="1"
                   value={flights}
+                  aria-label="Yearly flight commutes count"
                   onChange={(e) => setFlights(Number(e.target.value))}
                   className="w-full h-1 bg-emerald-950/60 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                 />
@@ -253,6 +254,7 @@ export default function CarbonSimulator() {
                   max="800"
                   step="50"
                   value={carKm}
+                  aria-label="Weekly commuting car distance"
                   onChange={(e) => setCarKm(Number(e.target.value))}
                   className="w-full h-1 bg-emerald-950/60 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                 />
@@ -268,10 +270,14 @@ export default function CarbonSimulator() {
 
             <div className="space-y-2 max-h-[185px] overflow-y-auto pr-1">
               {gridProjects.map((proj) => (
-                <div
+                <button
                   key={proj.id}
+                  type="button"
                   onClick={() => toggleProject(proj.id)}
-                  className={`p-2.5 rounded-xl border cursor-pointer transition-all flex items-center justify-between gap-3 ${
+                  role="switch"
+                  aria-checked={proj.active}
+                  aria-label={`Toggle grid infrastructure upgrade: ${proj.name}`}
+                  className={`w-full text-left p-2.5 rounded-xl border cursor-pointer transition-all flex items-center justify-between gap-3 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 ${
                     proj.active
                       ? 'bg-emerald-500/10 border-emerald-400 text-emerald-300'
                       : 'bg-emerald-950/25 border-emerald-500/5 text-emerald-100/70 hover:border-emerald-500/20'
@@ -289,7 +295,7 @@ export default function CarbonSimulator() {
                   <div className={`w-8 h-4.5 rounded-full p-0.5 transition-all ${proj.active ? 'bg-emerald-400' : 'bg-emerald-950 border border-emerald-500/20'}`}>
                     <div className={`w-3.5 h-3.5 rounded-full bg-slate-900 transition-all ${proj.active ? 'translate-x-3.5' : 'translate-x-0'}`} />
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           </div>
@@ -304,7 +310,7 @@ export default function CarbonSimulator() {
             
             {/* Tree Growth Panel */}
             <div className="bg-emerald-950/20 border border-emerald-500/10 rounded-2xl p-3 flex flex-col items-center justify-center relative overflow-hidden">
-              <canvas ref={canvasRef} className="w-[120px] h-[120px] object-contain" />
+              <canvas ref={canvasRef} aria-label="Animated tree visualization demonstrating carbon reduction growth" className="w-[120px] h-[120px] object-contain" />
               <span className="absolute top-2 left-2 text-[7px] font-bold text-emerald-400 font-mono tracking-widest">
                 BIOME GROWTH
               </span>
@@ -318,7 +324,7 @@ export default function CarbonSimulator() {
 
               {/* SVG Gauge Visual */}
               <div className="relative w-20 h-10 mt-6 overflow-hidden">
-                <svg className="w-full h-full" viewBox="0 0 100 50">
+                <svg role="img" aria-label={`Grid Efficiency Gauge: ${gridEfficiency}% Rating`} className="w-full h-full" viewBox="0 0 100 50">
                   <defs>
                     <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
                       <stop offset="0%" stopColor="#f87171" />

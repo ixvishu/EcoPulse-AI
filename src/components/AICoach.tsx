@@ -248,6 +248,7 @@ export default function AICoach() {
               : 'bg-emerald-950/40 border-emerald-500/10 text-emerald-100/40 hover:text-emerald-300'
           }`}
           title={speechEnabled ? "Mute responses" : "Unmute responses"}
+          aria-label={speechEnabled ? "Mute voice responses" : "Unmute voice responses"}
         >
           {speechEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
         </button>
@@ -329,6 +330,7 @@ export default function AICoach() {
               : 'bg-emerald-500/10 border-emerald-500/10 text-emerald-300 hover:border-emerald-500/20'
           }`}
           title="Dictate message"
+          aria-label={isListening ? "Stop voice dictation" : "Start voice dictation"}
         >
           {isListening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
         </button>
@@ -343,6 +345,7 @@ export default function AICoach() {
 
         <button
           type="submit"
+          aria-label="Send message"
           className="p-3 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white rounded-xl shadow-lg border border-emerald-400/20 hover:scale-105 active:scale-95 transition-all cursor-pointer"
         >
           <Send className="h-4 w-4" />

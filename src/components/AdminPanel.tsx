@@ -72,8 +72,10 @@ export default function AdminPanel() {
         </div>
 
         {/* Tab Selection */}
-        <div className="flex gap-1.5 bg-emerald-950/45 p-1 rounded-xl border border-emerald-500/10">
+        <div role="tablist" aria-label="Admin panel sections" className="flex gap-1.5 bg-emerald-950/45 p-1 rounded-xl border border-emerald-500/10">
           <button
+            role="tab"
+            aria-selected={activeTab === 'challenges'}
             onClick={() => setActiveTab('challenges')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               activeTab === 'challenges'
@@ -85,6 +87,8 @@ export default function AdminPanel() {
           </button>
           
           <button
+            role="tab"
+            aria-selected={activeTab === 'users'}
             onClick={() => setActiveTab('users')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               activeTab === 'users'
@@ -96,6 +100,8 @@ export default function AdminPanel() {
           </button>
 
           <button
+            role="tab"
+            aria-selected={activeTab === 'moderation'}
             onClick={() => setActiveTab('moderation')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all relative ${
               activeTab === 'moderation'
@@ -130,6 +136,7 @@ export default function AdminPanel() {
                     </div>
                     <button
                       onClick={() => handleDeleteChallenge(c.id)}
+                      aria-label={`Delete challenge: ${c.title}`}
                       className="p-2 text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 rounded-lg transition-all shrink-0"
                     >
                       <Trash className="h-4 w-4" />
@@ -146,8 +153,9 @@ export default function AdminPanel() {
                 
                 <div className="space-y-3">
                   <div>
-                    <label className="block text-[10px] font-bold text-emerald-300/60 uppercase tracking-wide mb-1">Challenge Heading</label>
+                    <label htmlFor="admin-challenge-title" className="block text-[10px] font-bold text-emerald-300/60 uppercase tracking-wide mb-1">Challenge Heading</label>
                     <input
+                      id="admin-challenge-title"
                       type="text"
                       value={newTitle}
                       onChange={(e) => setNewTitle(e.target.value)}
@@ -159,8 +167,9 @@ export default function AdminPanel() {
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-[10px] font-bold text-emerald-300/60 uppercase tracking-wide mb-1">Points Value</label>
+                      <label htmlFor="admin-challenge-points" className="block text-[10px] font-bold text-emerald-300/60 uppercase tracking-wide mb-1">Points Value</label>
                       <input
+                        id="admin-challenge-points"
                         type="number"
                         value={newPoints}
                         onChange={(e) => setNewPoints(Number(e.target.value))}
@@ -170,8 +179,9 @@ export default function AdminPanel() {
                     </div>
                     
                     <div>
-                      <label className="block text-[10px] font-bold text-emerald-300/60 uppercase tracking-wide mb-1">Category</label>
+                      <label htmlFor="admin-challenge-category" className="block text-[10px] font-bold text-emerald-300/60 uppercase tracking-wide mb-1">Category</label>
                       <select
+                        id="admin-challenge-category"
                         value={newCategory}
                         onChange={(e) => setNewCategory(e.target.value)}
                         className="w-full bg-emerald-950/45 border border-emerald-500/20 hover:border-emerald-500/40 focus:border-emerald-400 focus:outline-none px-3 py-2 rounded-xl text-emerald-100 text-xs transition-all"
@@ -204,8 +214,9 @@ export default function AdminPanel() {
             
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
               <div>
-                <span className="block text-[10px] text-emerald-300/60 uppercase font-bold tracking-wide mb-1">Grid Electricity Factor</span>
+                <label htmlFor="admin-grid-factor" className="block text-[10px] text-emerald-300/60 uppercase font-bold tracking-wide mb-1">Grid Electricity Factor</label>
                 <input
+                  id="admin-grid-factor"
                   type="number"
                   step="0.01"
                   value={gridFactor}
@@ -216,8 +227,9 @@ export default function AdminPanel() {
               </div>
               
               <div>
-                <span className="block text-[10px] text-emerald-300/60 uppercase font-bold tracking-wide mb-1">Natural Gas Factor</span>
+                <label htmlFor="admin-gas-factor" className="block text-[10px] text-emerald-300/60 uppercase font-bold tracking-wide mb-1">Natural Gas Factor</label>
                 <input
+                  id="admin-gas-factor"
                   type="number"
                   step="0.1"
                   value={gasFactor}
@@ -228,8 +240,9 @@ export default function AdminPanel() {
               </div>
 
               <div>
-                <span className="block text-[10px] text-emerald-300/60 uppercase font-bold tracking-wide mb-1">Flight Average Factor</span>
+                <label htmlFor="admin-flight-factor" className="block text-[10px] text-emerald-300/60 uppercase font-bold tracking-wide mb-1">Flight Average Factor</label>
                 <input
+                  id="admin-flight-factor"
                   type="number"
                   step="10"
                   value={flightFactor}

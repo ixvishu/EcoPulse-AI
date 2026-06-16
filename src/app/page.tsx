@@ -274,8 +274,9 @@ export default function EcoPulseApp() {
               <form onSubmit={handleIntroAuth} className="space-y-4">
                 {introMode === 'register' && (
                   <div>
-                    <label className="block text-[10px] font-bold text-emerald-500 uppercase tracking-wider mb-1.5">Full Name</label>
+                    <label htmlFor="intro-name" className="block text-[10px] font-bold text-emerald-500 uppercase tracking-wider mb-1.5">Full Name</label>
                     <input
+                      id="intro-name"
                       type="text"
                       placeholder="Jane Doe"
                       value={introName}
@@ -287,8 +288,9 @@ export default function EcoPulseApp() {
                 )}
 
                 <div>
-                  <label className="block text-[10px] font-bold text-emerald-500 uppercase tracking-wider mb-1.5">Email Address</label>
+                  <label htmlFor="intro-email" className="block text-[10px] font-bold text-emerald-500 uppercase tracking-wider mb-1.5">Email Address</label>
                   <input
+                    id="intro-email"
                     type="email"
                     placeholder="jane@example.com"
                     value={introEmail}
@@ -300,8 +302,9 @@ export default function EcoPulseApp() {
 
                 {introMode !== 'forgot' && (
                   <div>
-                    <label className="block text-[10px] font-bold text-emerald-500 uppercase tracking-wider mb-1.5">Password</label>
+                    <label htmlFor="intro-password" className="block text-[10px] font-bold text-emerald-500 uppercase tracking-wider mb-1.5">Password</label>
                     <input
+                      id="intro-password"
                       type="password"
                       placeholder="••••••••"
                       value={introPassword}
@@ -572,8 +575,9 @@ export default function EcoPulseApp() {
               ) : (
                 <form onSubmit={handleContactSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-semibold text-emerald-500 uppercase tracking-wider mb-1.5">Your Name</label>
+                    <label htmlFor="contact-name" className="block text-xs font-semibold text-emerald-500 uppercase tracking-wider mb-1.5">Your Name</label>
                     <input
+                      id="contact-name"
                       type="text"
                       value={contactName}
                       onChange={(e) => setContactName(e.target.value)}
@@ -584,8 +588,9 @@ export default function EcoPulseApp() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-emerald-300 uppercase tracking-wider mb-1.5">Email Address</label>
+                    <label htmlFor="contact-email" className="block text-xs font-semibold text-emerald-300 uppercase tracking-wider mb-1.5">Email Address</label>
                     <input
+                      id="contact-email"
                       type="email"
                       value={contactEmail}
                       onChange={(e) => setContactEmail(e.target.value)}
@@ -596,8 +601,9 @@ export default function EcoPulseApp() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-emerald-300 uppercase tracking-wider mb-1.5">Message / Inquiry</label>
+                    <label htmlFor="contact-message" className="block text-xs font-semibold text-emerald-300 uppercase tracking-wider mb-1.5">Message / Inquiry</label>
                     <textarea
+                      id="contact-message"
                       rows={4}
                       value={contactMsg}
                       onChange={(e) => setContactMsg(e.target.value)}
@@ -657,6 +663,7 @@ export default function EcoPulseApp() {
                   </h4>
                   <button
                     onClick={() => setNotifDrawerOpen(false)}
+                    aria-label="Close notifications drawer"
                     className="p-1 text-foreground/40 hover:text-foreground hover:bg-emerald-500/10 rounded-full transition-all"
                   >
                     <X className="h-5 w-5" />

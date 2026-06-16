@@ -187,6 +187,7 @@ export default function Calculator({ onDataAdded, user, updateUserPoints }: Calc
                     max="1000"
                     step="50"
                     value={carKm}
+                    aria-label="Weekly driving distance in kilometers"
                     onChange={(e) => setCarKm(Number(e.target.value))}
                     className="w-full h-1.5 bg-emerald-950/50 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                   />
@@ -204,6 +205,7 @@ export default function Calculator({ onDataAdded, user, updateUserPoints }: Calc
                   max="40"
                   step="1"
                   value={publicHours}
+                  aria-label="Weekly public transit hours"
                   onChange={(e) => setPublicHours(Number(e.target.value))}
                   className="w-full h-1.5 bg-emerald-950/50 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                 />
@@ -220,6 +222,7 @@ export default function Calculator({ onDataAdded, user, updateUserPoints }: Calc
                   max="20"
                   step="1"
                   value={flights}
+                  aria-label="Flights taken per year"
                   onChange={(e) => setFlights(Number(e.target.value))}
                   className="w-full h-1.5 bg-emerald-950/50 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                 />
@@ -238,9 +241,7 @@ export default function Calculator({ onDataAdded, user, updateUserPoints }: Calc
                 <h4 className="font-outfit font-bold text-lg text-emerald-100">Household Energy</h4>
                 <p className="text-xs text-emerald-300/60">Analyze energy bills, gas consumption, and clean energy offsets.</p>
               </div>
-            </div>
-
-            <div className="space-y-4">
+            </div>            <div className="space-y-4">
               <div>
                 <div className="flex justify-between text-xs font-semibold text-emerald-300 mb-2">
                   <span>MONTHLY ELECTRICITY USAGE</span>
@@ -252,6 +253,7 @@ export default function Calculator({ onDataAdded, user, updateUserPoints }: Calc
                   max="1000"
                   step="25"
                   value={electricity}
+                  aria-label="Monthly electricity usage in kilowatt hours"
                   onChange={(e) => setElectricity(Number(e.target.value))}
                   className="w-full h-1.5 bg-emerald-950/50 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                 />
@@ -268,6 +270,7 @@ export default function Calculator({ onDataAdded, user, updateUserPoints }: Calc
                   max="100"
                   step="5"
                   value={renewable}
+                  aria-label="Renewable energy sources percentage ratio"
                   onChange={(e) => setRenewable(Number(e.target.value))}
                   className="w-full h-1.5 bg-emerald-950/50 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                 />
@@ -284,6 +287,7 @@ export default function Calculator({ onDataAdded, user, updateUserPoints }: Calc
                   max="150"
                   step="5"
                   value={gas}
+                  aria-label="Monthly utility heating gas usage in therms"
                   onChange={(e) => setGas(Number(e.target.value))}
                   className="w-full h-1.5 bg-emerald-950/50 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                 />
@@ -342,6 +346,7 @@ export default function Calculator({ onDataAdded, user, updateUserPoints }: Calc
                     max="30"
                     step="1"
                     value={meatServings}
+                    aria-label="Weekly meat and dairy servings count"
                     onChange={(e) => setMeatServings(Number(e.target.value))}
                     className="w-full h-1.5 bg-emerald-950/50 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                   />
@@ -375,6 +380,7 @@ export default function Calculator({ onDataAdded, user, updateUserPoints }: Calc
                   max="30"
                   step="1"
                   value={onlineShopping}
+                  aria-label="Monthly online shipping packages count"
                   onChange={(e) => setOnlineShopping(Number(e.target.value))}
                   className="w-full h-1.5 bg-emerald-950/50 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                 />
@@ -391,6 +397,7 @@ export default function Calculator({ onDataAdded, user, updateUserPoints }: Calc
                   max="15"
                   step="1"
                   value={clothes}
+                  aria-label="Monthly clothes items purchased"
                   onChange={(e) => setClothes(Number(e.target.value))}
                   className="w-full h-1.5 bg-emerald-950/50 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                 />
@@ -407,6 +414,7 @@ export default function Calculator({ onDataAdded, user, updateUserPoints }: Calc
                   max="10"
                   step="1"
                   value={electronics}
+                  aria-label="Yearly new electronic devices purchased"
                   onChange={(e) => setElectronics(Number(e.target.value))}
                   className="w-full h-1.5 bg-emerald-950/50 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                 />

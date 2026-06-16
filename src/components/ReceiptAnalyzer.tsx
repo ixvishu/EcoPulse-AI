@@ -145,6 +145,15 @@ export default function ReceiptAnalyzer() {
           onDragLeave={handleDrag}
           onDrop={handleDrop}
           onClick={triggerUpload}
+          role="button"
+          tabIndex={0}
+          aria-label="Drag and drop your receipt here or click to browse files"
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              triggerUpload();
+            }
+          }}
           className={`border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all flex flex-col items-center justify-center min-h-[240px] ${
             dragActive
               ? 'border-emerald-400 bg-emerald-500/10 shadow-lg'
@@ -243,11 +252,13 @@ export default function ReceiptAnalyzer() {
                 {/* Receipt Line Items */}
                 <div className="font-mono text-[10px] space-y-2.5 flex-1">
                   {result.items.map((item: any, idx: number) => (
-                    <div
+                    <button
                       key={idx}
+                      type="button"
                       onMouseEnter={() => setHoveredIdx(idx)}
                       onClick={() => setHoveredIdx(idx)}
-                      className={`p-2 rounded-lg cursor-pointer transition-all border ${
+                      aria-label={`View details and recommendations for ${item.name}`}
+                      className={`w-full text-left font-mono text-[10px] p-2 rounded-lg cursor-pointer transition-all border focus:outline-none focus:ring-1 focus:ring-yellow-400 ${
                         hoveredIdx === idx
                           ? 'bg-yellow-100/80 border-yellow-400/50 text-[#0f172a] font-bold shadow-sm'
                           : 'border-transparent hover:bg-gray-100 text-[#475569]'
@@ -263,7 +274,7 @@ export default function ReceiptAnalyzer() {
                           <ChevronRight className="h-3 w-3" />
                         </div>
                       )}
-                    </div>
+                    </button>
                   ))}
                 </div>
 

@@ -249,10 +249,31 @@ export default function GlobeVisualization() {
       isDragging = false;
     };
 
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') {
+        globe.rotation.y -= 0.08;
+        hotspotGroup.rotation.y -= 0.08;
+        e.preventDefault();
+      } else if (e.key === 'ArrowRight') {
+        globe.rotation.y += 0.08;
+        hotspotGroup.rotation.y += 0.08;
+        e.preventDefault();
+      } else if (e.key === 'ArrowUp') {
+        globe.rotation.x -= 0.08;
+        hotspotGroup.rotation.x -= 0.08;
+        e.preventDefault();
+      } else if (e.key === 'ArrowDown') {
+        globe.rotation.x += 0.08;
+        hotspotGroup.rotation.x += 0.08;
+        e.preventDefault();
+      }
+    };
+
     const domCanvas = renderer.domElement;
     domCanvas.addEventListener('mousedown', handleMouseDown);
     domCanvas.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('mouseup', handleMouseUp);
+    container.addEventListener('keydown', handleKeyDown);
 
     const handleResize = () => {
       if (!container) return;
@@ -297,6 +318,7 @@ export default function GlobeVisualization() {
       domCanvas.removeEventListener('mousedown', handleMouseDown);
       domCanvas.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseup', handleMouseUp);
+      container.removeEventListener('keydown', handleKeyDown);
       cancelAnimationFrame(animationId);
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
@@ -389,6 +411,7 @@ export default function GlobeVisualization() {
           <button
             key={btn.id}
             onClick={() => setActiveLayer(btn.id as any)}
+            aria-label={`Switch scientific layer to ${btn.label}`}
             className={`py-2 rounded-xl text-[10px] font-bold tracking-wide transition-all border flex items-center justify-center gap-1.5 cursor-pointer ${
               activeLayer === btn.id
                 ? btn.id === 'offsets'
@@ -408,7 +431,10 @@ export default function GlobeVisualization() {
       {/* Center 3D Globe Viewer */}
       <div
         ref={mountRef}
-        className="w-full flex justify-center items-center relative cursor-grab active:cursor-grabbing bg-emerald-950/20 rounded-2xl overflow-hidden border border-emerald-500/5 mb-5"
+        role="img"
+        tabIndex={0}
+        aria-label="Interactive 3D Earth Globe showing active carbon hotspots. Use drag or Arrow Keys to rotate the globe."
+        className="w-full flex justify-center items-center relative cursor-grab active:cursor-grabbing bg-emerald-950/20 rounded-2xl overflow-hidden border border-emerald-500/5 mb-5 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
         style={{ height: '280px' }}
       >
         <div className="absolute top-3 left-3 bg-emerald-950/60 backdrop-blur-sm px-2 py-0.5 rounded text-[8px] font-mono text-emerald-400/80 border border-emerald-500/15">
